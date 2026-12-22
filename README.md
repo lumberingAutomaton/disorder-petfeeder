@@ -1,4 +1,4 @@
-# CheapFeed
+# Disorder - Pet Feeder
 
 A World of Warcraft: Forever addon for hunters. It adds a feed button that feeds your pet in one click, always using the food in your bags that gives the most happiness for the least value.
 
@@ -13,7 +13,7 @@ The button appears whenever your pet is out. It shows the food it will use, and 
 | Right-click | Ignores the top food |
 | Shift-left-drag | Moves the button |
 
-You can also bind a key to it under **Key Bindings → AddOns → CheapFeed**.
+You can also bind a key to it under **Key Bindings → AddOns → Disorder - Pet Feeder**.
 
 The food list shows every food in your bags that your pet eats, best first. Untick a food to stop the button using it, for example buff food you want to keep for yourself; tick it to use it again.
 
@@ -23,9 +23,9 @@ The food list shows every food in your bags that your pet eats, best first. Unti
 - **What a food is worth:** its Auctionator price if you have Auctionator, otherwise its vendor sell price. Food that can't be sold counts as free.
 - **How much happiness it gives:** based on how far the food's level is below your pet's: the further below, the less it gives.
 - **The choice:** when your pet is content or unhappy, the best value per happiness. When it's already happy, the cheapest food outright, since most of a feeding would be wasted.
-- **Learning:** if the game refuses a food as too low-level, CheapFeed stops offering it at that pet level.
+- **Learning:** if the game refuses a food as too low-level, Pet Feeder stops offering it at that pet level.
 
-Forever doesn't let addons do maths with the pet's exact happiness, so the number on the button is for you to read; CheapFeed itself uses the happy, content and unhappy states.
+Forever doesn't let addons do maths with the pet's exact happiness, so the number on the button is for you to read; Pet Feeder itself uses the happy, content and unhappy states.
 
 ## Commands
 
@@ -36,7 +36,7 @@ Forever doesn't let addons do maths with the pet's exact happiness, so the numbe
 
 ## Install
 
-Copy or symlink this folder into `World of Warcraft/_forever_/Interface/AddOns/CheapFeed`, then restart the game. Auctionator is optional but recommended.
+Copy or symlink this folder into `World of Warcraft/_forever_/Interface/AddOns/Disorder_PetFeeder`, then restart the game. Auctionator is optional but recommended.
 
 ## Compatibility
 

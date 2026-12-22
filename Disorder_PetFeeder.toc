@@ -1,8 +1,9 @@
 ## Interface: 16001
-## Title: CheapFeed
+## Title: Disorder - Pet Feeder
+## Category: Disorder
 ## Notes: Hunter pet feed button that picks the food with the best cost per happiness.
 ## Version: 0.1.0
 ## OptionalDeps: Auctionator
-## SavedVariables: CheapFeedDB
+## SavedVariables: Disorder_PetFeederDB
 
-CheapFeed.lua
+PetFeeder.lua

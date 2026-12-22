@@ -1,4 +1,4 @@
--- CheapFeed: a feed button for hunters. One click (or its keybind) casts Feed
+-- Disorder - Pet Feeder: a feed button for hunters. One click (or its keybind) casts Feed
 -- Pet on the food in your bags with the best cost per happiness, priced from
 -- Auctionator when it has data.
 --
@@ -7,7 +7,7 @@
 -- So the exact number is only ever handed to widgets for display, and the
 -- choice of food uses the three happiness states from GetPetHappiness.
 
-local ADDON = "CheapFeed"
+local ADDON = "Disorder_PetFeeder"
 
 -- Food-level rule: how far the food may be below the pet, and the happiness one
 -- feeding (10 bites of 35/17/8) gives in that band. These are the bands two Forever
@@ -151,7 +151,7 @@ end
 
 -- The button -----------------------------------------------------------------
 
-local button = CreateFrame("Button", "CheapFeedButton", UIParent, "SecureActionButtonTemplate")
+local button = CreateFrame("Button", "Disorder_PetFeederButton", UIParent, "SecureActionButtonTemplate")
 button:SetSize(40, 40)
 button:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
 -- The client acts on key/mouse *down* by default (ActionButtonUseKeyDown), which
@@ -305,11 +305,11 @@ button:SetScript("PostClick", function(self, mouse)
 	if mouse == "RightButton" then
 		if pick and not InCombatLockdown() then
 			db.ignored[pick.id] = pick.name
-			print(("|cff40ff40CheapFeed:|r ignoring %s. Middle-click the button to undo."):format(pick.name))
+			print(("|cff40ff40Pet Feeder:|r ignoring %s. Middle-click the button to undo."):format(pick.name))
 			Refresh()
 		end
 	elseif mouse == "MiddleButton" then
-		if CheapFeedList:IsShown() then CheapFeedList:Hide() else CheapFeedList:Show() end
+		if Disorder_PetFeederList:IsShown() then Disorder_PetFeederList:Hide() else Disorder_PetFeederList:Show() end
 	elseif pick and not IsShiftKeyDown() then
 		lastClick = { id = pick.id, petLevel = PetLevel(), time = GetTime() }
 	end
@@ -340,7 +340,7 @@ button:SetScript("OnLeave", function() GameTooltip:Hide() end)
 local ROWS = 14
 local ROW_HEIGHT = 22
 
-local list = CreateFrame("Frame", "CheapFeedList", UIParent, "BackdropTemplate")
+local list = CreateFrame("Frame", "Disorder_PetFeederList", UIParent, "BackdropTemplate")
 list:SetSize(380, 56 + ROWS * ROW_HEIGHT)
 list:SetFrameStrata("DIALOG")
 list:SetBackdrop(BACKDROP_DIALOG_32_32)
@@ -351,7 +351,7 @@ list:RegisterForDrag("LeftButton")
 list:SetScript("OnDragStart", list.StartMoving)
 list:SetScript("OnDragStop", list.StopMovingOrSizing)
 list:Hide()
-tinsert(UISpecialFrames, "CheapFeedList") -- Escape closes it
+tinsert(UISpecialFrames, "Disorder_PetFeederList") -- Escape closes it
 
 
 local close = CreateFrame("Button", nil, list, "UIPanelCloseButton")
@@ -381,7 +381,7 @@ for i = 1, ROWS do
 		end
 		local ignoring = not self:GetChecked()
 		db.ignored[c.id] = ignoring and c.name or nil
-		print(("|cff40ff40CheapFeed:|r %s %s."):format(ignoring and "ignoring" or "no longer ignoring", c.name))
+		print(("|cff40ff40Pet Feeder:|r %s %s."):format(ignoring and "ignoring" or "no longer ignoring", c.name))
 		Refresh()
 	end)
 	row.check:SetScript("OnEnter", function(self)
@@ -489,8 +489,8 @@ events:RegisterEvent("PLAYER_LOGIN")
 events:SetScript("OnEvent", function(self, event, arg1, arg2)
 	if event == "PLAYER_LOGIN" then
 		if select(2, UnitClass("player")) ~= "HUNTER" then return end
-		CheapFeedDB = CheapFeedDB or {}
-		db = CheapFeedDB
+		Disorder_PetFeederDB = Disorder_PetFeederDB or {}
+		db = Disorder_PetFeederDB
 		db.ignored = db.ignored or {}
 		db.tooLow = db.tooLow or {}
 		RestorePosition()
@@ -525,8 +525,8 @@ end)
 
 -- Slash command / keybind label ----------------------------------------------------
 
-BINDING_HEADER_CHEAPFEED = "CheapFeed"
-_G["BINDING_NAME_CLICK CheapFeedButton:LeftButton"] = "Feed the cheapest food"
+BINDING_HEADER_DISORDERPETFEEDER = "Disorder - Pet Feeder"
+_G["BINDING_NAME_CLICK Disorder_PetFeederButton:LeftButton"] = "Feed the cheapest food"
 
 SLASH_CHEAPFEED1 = "/cheapfeed"
 SlashCmdList.CHEAPFEED = function(msg)
@@ -542,10 +542,10 @@ SlashCmdList.CHEAPFEED = function(msg)
 	local arg = msg:match("^unignore%s+(.+)$")
 	if msg == "ignored" then
 		if #ids == 0 then
-			print("|cff40ff40CheapFeed:|r no ignored foods.")
+			print("|cff40ff40Pet Feeder:|r no ignored foods.")
 		end
 		for i, id in ipairs(ids) do
-			print(("|cff40ff40CheapFeed:|r %d. %s"):format(i, NameOf(id)))
+			print(("|cff40ff40Pet Feeder:|r %d. %s"):format(i, NameOf(id)))
 		end
 	elseif arg then
 		local n = tonumber(arg)
@@ -556,24 +556,24 @@ SlashCmdList.CHEAPFEED = function(msg)
 			end
 		end
 		if found then
-			print(("|cff40ff40CheapFeed:|r no longer ignoring %s."):format(NameOf(found)))
+			print(("|cff40ff40Pet Feeder:|r no longer ignoring %s."):format(NameOf(found)))
 			db.ignored[found] = nil
 			Refresh()
 		else
-			print("|cff40ff40CheapFeed:|r no ignored food matches that. Try /cheapfeed ignored")
+			print("|cff40ff40Pet Feeder:|r no ignored food matches that. Try /cheapfeed ignored")
 		end
 	elseif msg == "reset" then
 		wipe(db.ignored)
 		wipe(db.tooLow)
-		print("|cff40ff40CheapFeed:|r cleared ignored and too-low foods.")
+		print("|cff40ff40Pet Feeder:|r cleared ignored and too-low foods.")
 		Refresh()
 	elseif msg == "center" and not InCombatLockdown() then
 		db.point = nil
 		RestorePosition()
 	else
-		print("|cff40ff40CheapFeed:|r /cheapfeed ignored  - list ignored foods")
-		print("|cff40ff40CheapFeed:|r /cheapfeed unignore <number or name>  - stop ignoring one")
-		print("|cff40ff40CheapFeed:|r /cheapfeed reset  - forget ignored and too-low foods")
-		print("|cff40ff40CheapFeed:|r /cheapfeed center - move the button back to the middle")
+		print("|cff40ff40Pet Feeder:|r /cheapfeed ignored  - list ignored foods")
+		print("|cff40ff40Pet Feeder:|r /cheapfeed unignore <number or name>  - stop ignoring one")
+		print("|cff40ff40Pet Feeder:|r /cheapfeed reset  - forget ignored and too-low foods")
+		print("|cff40ff40Pet Feeder:|r /cheapfeed center - move the button back to the middle")
 	end
 end
